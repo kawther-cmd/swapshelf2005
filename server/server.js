@@ -2,6 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
+import bookRoutes from "./routes/books.js";
 
 dotenv.config();
 
@@ -13,6 +14,7 @@ app.get("/", (req, res) => {
   res.send("Swap Shelf API is running");
 });
 
+app.use("/api/books", bookRoutes);
 const PORT = process.env.PORT || 5000;
 
 mongoose
