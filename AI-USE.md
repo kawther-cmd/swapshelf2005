@@ -20,3 +20,10 @@ Member 1
 - Tool: Claude (Anthropic)
 - Purpose: explanation and help writing the search, filter and sort feature, and the responsive CSS for the controls. I reviewed, tested and can explain all of it.
 - Files: src/components/SearchBar.jsx, Filter.jsx, Sort.jsx, Controls.css, and the filter/sort logic in src/pages/Home.jsx
+
+## Kawther – Books Management Frontend (Milestone 2)
+- Tool: Lovable (AI agent).
+- Purpose: Help writing the React Books Management frontend: loading books from the API instead of mock data, the Add Book and Edit Book pages, owner-only Edit/Delete buttons with a delete confirmation, and the books API service. The backend, authentication and sessions were not changed.
+- My contribution: I gave the requirements, reviewed the generated code, tested it and can explain and modify it.
+- Files created: src/services/bookService.js, src/utils/bookUtils.js, src/components/BookForm.jsx, src/components/BookForm.css, src/pages/AddBook.jsx, src/pages/EditBook.jsx
+- Files modified: src/App.jsx (two new routes), src/pages/Home.jsx and Home.css (API data, loading/error/empty states, delete), src/components/BookList.jsx, BookCard.jsx and BookCard.css (`_id` keys, owner actions), src/components/layout/Navbar.jsx ("Add Book" link for logged-in users)

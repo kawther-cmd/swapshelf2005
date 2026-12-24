@@ -93,7 +93,7 @@ function Navbar() {
 
         <div id="navbar-menu" className={"navbar__menu" + (menuOpen ? " navbar__menu--open" : "")}>
           <ul className="navbar__links">
-            {NAV_LINKS.map((link) => (
+            {(user ? [...NAV_LINKS, { to: "/books/new", label: "Add Book" }] : NAV_LINKS).map((link) => (
               <li key={link.to}>
                 <NavLink to={link.to} end={link.end} className={linkClass}>
                   {link.label}

@@ -105,3 +105,37 @@
   background: var(--color-primary);
   color: var(--color-primary-contrast);
 }
+
+/* Owner-only actions (Books Management) */
+.book-card__owner-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.book-card__action {
+  flex: 1;
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.book-card__action:hover {
+  background: var(--color-paper-deep);
+}
+
+.book-card__action--danger {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.book-card__action--danger:hover {
+  background: var(--color-error-bg);
+}

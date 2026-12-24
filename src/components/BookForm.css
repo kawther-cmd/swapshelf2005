@@ -1,0 +1,49 @@
+.book-form textarea.form-field__input {
+  resize: vertical;
+  font: inherit;
+}
+
+.book-form__required {
+  color: var(--color-error);
+}
+
+.book-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--space-4);
+}
+
+@media (min-width: 560px) {
+  .book-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.book-form__color {
+  height: 48px;
+  padding: var(--space-1);
+  cursor: pointer;
+}
+
+.book-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 559px) {
+  .book-form__actions > * {
+    flex: 1 1 100%;
+  }
+}
+
+/* Book forms have more fields than Login/Register, so give them a bit more room. */
+.book-page .container--narrow {
+  max-width: 640px;
+}
+
+.book-form__actions .btn {
+  text-decoration: none;
+}

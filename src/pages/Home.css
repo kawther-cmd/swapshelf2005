@@ -50,3 +50,48 @@
   font-size: 0.9rem;
 }
 
+
+/* Books Management: header actions, feedback and loading/error/empty states */
+.home-books__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.home-books__notice {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: 0.925rem;
+}
+
+.home-books__notice--info {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid rgba(47, 107, 63, 0.25);
+}
+
+.home-books__notice--error {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid rgba(179, 38, 30, 0.25);
+}
+
+.home-books__state {
+  padding: var(--space-12) 0;
+  text-align: center;
+  color: var(--color-ink-soft);
+}
+
+.home-books__state--error {
+  color: var(--color-error);
+}
+
+.home-books__state--error p {
+  margin-bottom: var(--space-4);
+}
+
+.home-books__actions .btn {
+  text-decoration: none;
+}
