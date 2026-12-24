@@ -12,6 +12,10 @@ Member 1
 -  I reviewed these files, tested them in the browser, and I can explain and modify them.
   **Affected files:**
 - src/data/books.js ,src/components/BookCard.jsx, src/components/BookCard.css,src/components/BookList.jsx,src/components/BookList.css, src/pages/Home.jsx, src/pages/Home.css
+-  Authentication & Security
+- Tool: Claude (Anthropic)
+- Purpose: step-by-step code and explanations for authentication, sessions and authorization. I applied and tested the code.
+- Files: server/models/user.js, server/routes/auth.js, server/middleware/requireAuth.js, server/server.js, src/services/authService.js, src/context/AuthContext.jsx, src/main.jsx, src/pages/Login.jsx, src/pages/Register.jsx, src/components/layout/Navbar.jsx
 ## Member 3
 - Tool: Claude (Anthropic)
 - Purpose: explanation and help writing the search, filter and sort feature, and the responsive CSS for the controls. I reviewed, tested and can explain all of it.
