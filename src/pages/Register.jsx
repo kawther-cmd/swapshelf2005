@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+
 import Container from "../components/common/Container.jsx";
 import FormField from "../components/common/FormField.jsx";
 import PasswordField from "../components/common/PasswordField.jsx";
@@ -7,11 +7,15 @@ import Button from "../components/common/Button.jsx";
 import { MIN_PASSWORD_LENGTH, validateRegister } from "../utils/validation.js";
 import { registerUser } from "../services/authService.js";
 import "./Auth.css";
+import { Link, useNavigate } from "react-router-dom"; 
+import { useAuth } from "../context/AuthContext.jsx"; 
 
 const INITIAL_VALUES = { name: "", email: "", password: "", confirmPassword: "" };
 
 /** Register page: name, email, password, confirm password + matching validation. */
 function Register() {
+  const { setUser } = useAuth(); 
+  const navigate = useNavigate();
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
@@ -46,14 +50,14 @@ function Register() {
     }
 
     setSubmitting(true);
-    const result = await registerUser(values);
-    setSubmitting(false);
-
-    if (!result.connected) {
-      setNotice({
-        type: "info",
-        text: "Your details look good. Creating your account will work once the backend is connected.",
-      });
+    try {
+      const data = await registerUser(values);
+      setUser(data.user);
+      navigate("/");
+    } catch (error) {
+      setNotice({ type: "error", text: error.message });
+    } finally {
+      setSubmitting(false);
     }
   };
 

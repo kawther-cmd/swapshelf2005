@@ -1,5 +1,7 @@
-// TEMPORARY: the login teammate will replace this with the real session check
 export default function requireAuth(req, res, next) {
-  req.userId = "000000000000000000000001";
+  if (!req.session.userId) {
+    return res.status(401).json({ message: "Please log in first" });
+  }
+  req.userId = req.session.userId;
   next();
 }

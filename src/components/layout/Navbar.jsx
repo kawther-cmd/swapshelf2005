@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import Logo from "./Logo.jsx";
+import { useAuth } from "../../context/AuthContext.jsx";
+import { logoutUser } from "../../services/authService.js";
 import "./Navbar.css";
 
 const NAV_LINKS = [
@@ -23,7 +25,16 @@ const AUTH_LINKS = [
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const { user, setUser } = useAuth();
 
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      setUser(null);
+    } catch (error) {
+      alert(error.message);
+    }
+  };
   // Close the mobile menu whenever the route changes.
   useEffect(() => {
     setMenuOpen(false);
@@ -90,19 +101,28 @@ function Navbar() {
               </li>
             ))}
           </ul>
-          <div className="navbar__auth">
-            {AUTH_LINKS.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={({ isActive }) =>
-                  `navbar__auth-link navbar__auth-link--${link.variant}` +
-                  (isActive ? " navbar__auth-link--active" : "")
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
+                   <div className="navbar__auth">
+            {user ? (
+              <>
+                <span>Hi, {user.name}</span>
+                <button type="button" className="navbar__auth-link navbar__auth-link--ghost" onClick={handleLogout}>
+                  Logout
+                </button>
+              </>
+            ) : (
+              AUTH_LINKS.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  className={({ isActive }) =>
+                    `navbar__auth-link navbar__auth-link--${link.variant}` +
+                    (isActive ? " navbar__auth-link--active" : "")
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              ))
+            )}
           </div>
         </div>
       </nav>
