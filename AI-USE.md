@@ -16,6 +16,12 @@ Member 1
 - Tool: Claude (Anthropic)
 - Purpose: step-by-step code and explanations for authentication, sessions and authorization. I applied and tested the code.
 - Files: server/models/user.js, server/routes/auth.js, server/middleware/requireAuth.js, server/server.js, src/services/authService.js, src/context/AuthContext.jsx, src/main.jsx, src/pages/Login.jsx, src/pages/Register.jsx, src/components/layout/Navbar.jsx
+- 
+## Deployment and Documentation
+- Tool: Claude (Anthropic), Claude Sonnet 5.6
+- Purpose: Checked the Books Management frontend against a task list, gave step-by-step guidance for deploying the API on Render and the React app on Vercel, provided the vercel.json rewrite, and drafted README.md and this section.
+- My contribution: I performed the deployment, configured the environment variables, tested the deployed website, and reviewed the documentation.
+- Files: vercel.json, .vercelignore, README.md, AI-USE.md
 ## Member 3
 - Tool: Claude (Anthropic)
 - Purpose: explanation and help writing the search, filter and sort feature, and the responsive CSS for the controls. I reviewed, tested and can explain all of it.
