@@ -33,3 +33,5 @@ Member 1
 - My contribution: I gave the requirements, reviewed the generated code, tested it and can explain and modify it.
 - Files created: src/services/bookService.js, src/utils/bookUtils.js, src/components/BookForm.jsx, src/components/BookForm.css, src/pages/AddBook.jsx, src/pages/EditBook.jsx
 - Files modified: src/App.jsx (two new routes), src/pages/Home.jsx and Home.css (API data, loading/error/empty states, delete), src/components/BookList.jsx, BookCard.jsx and BookCard.css (`_id` keys, owner actions), src/components/layout/Navbar.jsx ("Add Book" link for logged-in users)
+
+- Claude: reviewed the code and helped me run the project and upload my work to GitHub.
